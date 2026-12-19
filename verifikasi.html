@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verifikasi Dokumen · RAB Konstruksi</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="./ikon/ikon-192.png">
+  <script src="./js/config.js"></script>
+  <style>
+    @font-face { font-family: Inter; font-weight: 400; src: url(./font/inter-latin-400-normal.woff2) format('woff2'); }
+    @font-face { font-family: Inter; font-weight: 600; src: url(./font/inter-latin-600-normal.woff2) format('woff2'); }
+    * { box-sizing: border-box; } body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px; background: #EEF3F9; font: 16px/1.5 Inter, system-ui, sans-serif; color: #0F1E3D; }
+    .kartu { background: #fff; border: 1px solid #D6DEEA; border-radius: 16px; box-shadow: 0 8px 24px -6px rgba(15, 30, 61, .12); padding: 28px; width: min(480px, 100%); }
+    h1 { font-size: 20px; margin: 0 0 4px; } .muted { color: #5B6B82; font-size: 14px; }
+    .status { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 12px; margin: 18px 0; font-weight: 600; }
+    .ok { background: #E7F4EC; color: #1B7F3B; } .bad { background: #FDECEC; color: #D32F2F; }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0; font-size: 15px; } dt { color: #5B6B82; } dd { margin: 0; font-weight: 600; text-align: right; }
+    form { display: flex; gap: 8px; margin-top: 18px; } input { flex: 1; height: 46px; border: 1px solid #D6DEEA; border-radius: 10px; padding: 0 12px; font: inherit; text-transform: uppercase; letter-spacing: .08em; }
+    button { height: 46px; border: 0; border-radius: 10px; padding: 0 18px; background: #0D4EA6; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+    input:focus, button:focus-visible { outline: 3px solid #BFD4F5; outline-offset: 1px; }
+  </style>
+</head>
+<body>
+  <main class="kartu">
+    <h1>Verifikasi keaslian dokumen</h1>
+    <div class="muted">Pindai kode QR pada dokumen HPS/penawaran, atau ketik kode verifikasinya.</div>
+    <div id="hasil" aria-live="polite"></div>
+    <form id="f"><input id="k" maxlength="10" placeholder="KODE 10 HURUF" aria-label="Kode verifikasi" autocomplete="off"><button type="submit">Periksa</button></form>
+  </main>
+  <script>
+    (function () {
+      var hasil = document.getElementById('hasil'), k = document.getElementById('k');
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+      function rupiah(n) { return 'Rp ' + Math.round(Number(n) || 0).toLocaleString('id-ID'); }
+      function cek(kode) {
+        kode = String(kode || '').trim().toUpperCase(); if (!kode) return;
+        hasil.innerHTML = '<div class="status" style="background:#EEF3FC;color:#0D4EA6">Memeriksa…</div>';
+        fetch(window.CONFIG.GAS_API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'dok.verifikasi', token: '', payload: { kode: kode } }) })
+          .then(function (r) { return r.json(); }).then(function (r) {
+            var d = r.ok && r.data;
+            if (!d || !d.valid) { hasil.innerHTML = '<div class="status bad">✗ Kode ' + esc(kode) + ' tidak terdaftar. Dokumen tidak dapat dipastikan keasliannya.</div>'; return; }
+            hasil.innerHTML = '<div class="status ok">✓ Dokumen asli, diterbitkan oleh ' + esc(d.usaha) + '</div><dl>' +
+              '<dt>Jenis</dt><dd>' + esc(d.jenis) + '</dd><dt>Proyek</dt><dd>' + esc(d.proyek) + '</dd><dt>Kode proyek</dt><dd>' + esc(d.kode_proyek) + '</dd>' +
+              (d.lokasi ? '<dt>Lokasi</dt><dd>' + esc(d.lokasi) + '</dd>' : '') + '<dt>Nilai</dt><dd>' + rupiah(d.nilai) + '</dd><dt>Revisi RAB</dt><dd>' + esc(d.revisi) + '</dd>' +
+              '<dt>Diterbitkan</dt><dd>' + esc(String(d.tanggal).slice(0, 10)) + ' · ' + esc(d.oleh) + '</dd><dt>Status</dt><dd>' + esc(d.status) + '</dd></dl>' +
+              '<p class="muted">Cocokkan nilai & nama proyek dengan dokumen yang Anda pegang. Bila berbeda, dokumen telah diubah.</p>';
+          }).catch(function () { hasil.innerHTML = '<div class="status bad">Server tidak bisa dihubungi. Coba lagi.</div>'; });
+      }
+      document.getElementById('f').onsubmit = function (e) { e.preventDefault(); cek(k.value); };
+      var awal = new URLSearchParams(location.search).get('k'); if (awal) { k.value = awal; cek(awal); }
+    })();
+  </script>
+</body>
+</html>
