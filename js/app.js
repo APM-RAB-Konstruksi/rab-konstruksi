@@ -80,54 +80,55 @@ var App = {
     if (!pesan && !App.sudahSambutan) { App.layarSambutan(); return; }
     var u = {}; try { u = JSON.parse(localStorage.getItem('rab_usaha') || '{}'); } catch (e) { }
     var app = document.getElementById('app'); app.className = '';
-        app.innerHTML =
-      '<div class="fixed inset-0 z-50 overflow-y-auto bg-page-background text-primary-text flex items-start lg:items-center justify-center p-3 sm:p-4">' +
-        
-          '<div class="lg:hidden flex items-center justify-between px-4 py-3 bg-surface-container-low border-b border-border-subtle">' +
-            '<div class="flex items-center gap-2">' +
-              '<div class="w-7 h-7 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">' + ik('building-2') + '</div>' +
+            app.innerHTML =
+      '<div style="position:fixed;inset:0;z-index:50;overflow-y:auto;background:#EEF3F9;display:flex;align-items:center;justify-content:center;padding:16px">' +
+        '<div style="display:block;width:100%;max-width:420px;background:#FFFFFF;border-radius:16px;box-shadow:0 10px 25px rgba(15,30,61,0.1);border:1px solid #DDE5F0;overflow:hidden">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#F1F3FF;border-bottom:1px solid #DDE5F0">' +
+            '<div style="display:flex;align-items:center;gap:10px">' +
+              '<div style="width:32px;height:32px;border-radius:8px;background:#0D4EA6;display:flex;align-items:center;justify-content:center;color:#FFFFFF">' + ik('building-2') + '</div>' +
               '<div>' +
-                '<p class="text-xs font-semibold text-primary-text leading-tight">' + esc(u.nama || 'PT Konstruksi Jaya') + '</p>' +
-                '<p class="text-[10px] text-muted-text leading-tight">RAB Konstruksi</p>' +
+                '<p style="margin:0;font-size:13px;font-weight:700;color:#0F1E3D;line-height:1.2">' + esc(u.nama || 'PT Konstruksi Jaya') + '</p>' +
+                '<p style="margin:2px 0 0;font-size:11px;color:#5B6882;line-height:1.2">RAB Konstruksi</p>' +
               '</div>' +
             '</div>' +
-            '<span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-primary-fixed text-primary">Mobile</span>' +
+            '<button type="button" id="btn-kembali-sambutan" style="background:#D8E2FF;color:#00387E;border:none;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:600;cursor:pointer">Info 5D</button>' +
           '</div>' +
-          '<section class="lg:col-span-6 p-3 sm:p-6 flex flex-col justify-center">' +
-            '<div class="relative h-full w-full rounded-xl bg-gradient-to-br from-primary-container via-secondary to-deep-navy-sidebar p-5 sm:p-10 flex flex-col justify-center overflow-hidden shadow-lg">' +
-              '<div class="relative z-10 w-full max-w-sm mx-auto">' +
-                '<div class="mb-5 sm:mb-8 text-left">' +
-                  '<h1 class="text-xl sm:text-headline-md font-bold text-on-primary tracking-tight">Selamat datang di ' + NAMA_APP + '</h1>' +
-                  '<p class="mt-1 text-xs sm:text-body-sm text-primary-fixed/90">Semoga hari Anda produktif</p>' +
-                '</div>' +
-                '<form class="space-y-4" id="form-masuk" novalidate>' +
-                  '<div>' +
-                    '<label class="block text-xs sm:text-label-md font-medium text-on-primary mb-1" for="f-username">Nama Pengguna</label>' +
-                    '<div class="relative">' +
-                      '<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-muted-text">' + ik('user') + '</span>' +
-                      '<input autocomplete="username" autocapitalize="none" class="w-full h-11 sm:h-10 pl-9 pr-3 bg-card-surface text-primary-text placeholder-muted-text/70 rounded-lg border border-border-subtle text-sm focus:outline-none focus:ring-2 focus:ring-secondary-container" id="f-username" name="username" placeholder="Masukkan nama pengguna" required type="text"/>' +
-                    '</div>' +
-                  '</div>' +
-                  '<div>' +
-                    '<label class="block text-xs sm:text-label-md font-medium text-on-primary mb-1" for="f-pin">PIN</label>' +
-                    '<div class="relative">' +
-                      '<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-primary-fixed">' + ik('lock') + '</span>' +
-                      '<input autocomplete="current-password" class="w-full h-11 sm:h-10 pl-9 pr-10 bg-transparent text-on-primary placeholder-primary-fixed/60 rounded-lg border border-primary-fixed/50 text-sm focus:outline-none focus:ring-2 focus:ring-secondary-container" id="f-pin" inputmode="numeric" name="pin" placeholder="••••••" required type="password"/>' +
-                      '<button aria-label="Tampilkan PIN" class="lihat absolute inset-y-0 right-0 pr-3 flex items-center text-primary-fixed/80 hover:text-on-primary" type="button">' + ik('eye') + '</button>' +
-                    '</div>' +
-                  '</div>' +
-                  '<div class="text-xs text-tertiary-fixed min-h-[16px]" id="galat-masuk" role="alert">' + esc(pesan || '') + '</div>' +
-                  '<div class="pt-1 flex items-center justify-between gap-3">' +
-                    '<button class="flex-1 sm:flex-initial sm:min-w-[140px] h-11 sm:h-10 px-5 bg-tertiary-container hover:bg-tertiary text-on-tertiary text-sm font-medium rounded-lg shadow-lg flex items-center justify-center gap-2" type="submit"><span>Masuk</span>' + ik('arrow-right') + '</button>' +
-                    '<a class="text-xs sm:text-label-md font-medium text-primary-fixed hover:text-on-primary px-2 py-2" href="#" id="lupa">Lupa PIN?</a>' +
-                  '</div>' +
-                '</form>' +
+          '<div style="padding:14px">' +
+            '<div style="border-radius:12px;background:linear-gradient(135deg,#0D4EA6 0%,#155CB9 50%,#0A2F6B 100%);padding:22px 20px;color:#FFFFFF;box-shadow:0 8px 20px rgba(13,78,166,0.25)">' +
+              '<div style="margin-bottom:20px">' +
+                '<h1 style="margin:0;font-size:20px;font-weight:700;color:#FFFFFF;line-height:1.3">Selamat datang di ' + NAMA_APP + '</h1>' +
+                '<p style="margin:4px 0 0;font-size:13px;color:#D8E2FF">Semoga hari Anda produktif</p>' +
               '</div>' +
+              '<form id="form-masuk" novalidate style="display:flex;flex-direction:column;gap:14px">' +
+                '<div>' +
+                  '<label style="display:block;font-size:12px;font-weight:600;color:#FFFFFF;margin-bottom:6px" for="f-username">Nama Pengguna</label>' +
+                  '<div style="position:relative">' +
+                    '<span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#5B6882;display:flex">' + ik('user') + '</span>' +
+                    '<input autocomplete="username" autocapitalize="none" id="f-username" name="username" placeholder="Masukkan nama pengguna" required type="text" style="width:100%;height:44px;padding:0 12px 0 38px;background:#FFFFFF;color:#0F1E3D;border-radius:8px;border:1px solid #DDE5F0;font-size:14px;box-sizing:border-box"/>' +
+                  '</div>' +
+                '</div>' +
+                '<div>' +
+                  '<label style="display:block;font-size:12px;font-weight:600;color:#FFFFFF;margin-bottom:6px" for="f-pin">PIN</label>' +
+                  '<div style="position:relative">' +
+                    '<span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#D8E2FF;display:flex">' + ik('lock') + '</span>' +
+                    '<input autocomplete="current-password" id="f-pin" inputmode="numeric" name="pin" placeholder="••••••" required type="password" style="width:100%;height:44px;padding:0 40px 0 38px;background:rgba(255,255,255,0.08);color:#FFFFFF;border-radius:8px;border:1px solid rgba(216,226,255,0.5);font-size:14px;box-sizing:border-box"/>' +
+                    '<button aria-label="Tampilkan PIN" class="lihat" type="button" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:#D8E2FF;display:flex;cursor:pointer">' + ik('eye') + '</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div id="galat-masuk" role="alert" style="font-size:12px;color:#FFDAD6;min-height:16px">' + esc(pesan || '') + '</div>' +
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:2px">' +
+                  '<button type="submit" style="flex:1;height:44px;padding:0 18px;background:#A60414;color:#FFFFFF;border:none;border-radius:8px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;box-shadow:0 4px 12px rgba(166,4,20,0.4)"><span>Masuk</span>' + ik('arrow-right') + '</button>' +
+                  '<a href="#" id="lupa" style="font-size:12px;font-weight:600;color:#D8E2FF;text-decoration:none;white-space:nowrap;padding:8px 4px">Lupa PIN?</a>' +
+                '</div>' +
+              '</form>' +
             '</div>' +
-          '</section>' +
-          
-        '</main>' +
+          '</div>' +
+        '</div>' +
       '</div>';
+
+    var btnKembali = document.getElementById('btn-kembali-sambutan');
+    if (btnKembali) btnKembali.onclick = function () { App.sudahSambutan = false; App.layarSambutan(); };
+
 
 
     var f = document.getElementById('form-masuk');
